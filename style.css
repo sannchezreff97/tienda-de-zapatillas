@@ -1,0 +1,748 @@
+/* ========================================================
+   1. RESET GENERAL Y TIPOGRAFÍA
+   ======================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #111111;
+}
+
+/* ========================================================
+   2. ENCABEZADO (TOP BAR & NAVBAR)
+   ======================================================== */
+.top-bar {
+    background: #000;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.top-bar a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.navbar {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    background: white;
+}
+
+.logo {
+    width: 90px;
+    height: 80px;
+    display: flex;
+}
+
+.logo img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #000;
+}
+
+.sale {
+    background: red;
+    color: white !important;
+    padding: 2.2px 9px;
+    border-radius: 30px;
+}
+
+/* Buscador y Acciones */
+.acciones {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid black;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    padding: 10px;
+    width: 220px;
+}
+
+.search-box button {
+    border: none;
+    background: white;
+    cursor: pointer;
+    padding: 0 15px;
+}
+
+/* Fallback de buscador */
+.search input {
+    padding: 10px;
+    width: 300px;
+    border: none;
+    border-radius: 30px;
+}
+
+/* Iconos y Notificaciones */
+.icono {
+    position: relative;
+    cursor: pointer;
+    font-size: 25px;
+    display: inline-block;
+    margin-left: 15px;
+}
+
+.icono span {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: red;
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.promo {
+    background: #79aee8;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 20px;
+}
+
+/* Panel Desplegable */
+.panel {
+    position: fixed;
+    right: 20px;
+    top: 100px;
+    width: 300px;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 20px;
+    display: none;
+}
+
+/* ========================================================
+   3. BANNER SLIDER (AUTOMÁTICO CON ANIMACIÓN CSS)
+   ======================================================== */
+.slider {
+    position: relative;
+    width: 90%;          
+    max-width: 1100px;   
+    height: 450px;       
+    margin: 30px auto;   
+    overflow: hidden;
+    border-radius: 15px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+}
+
+.slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   
+    object-position: center; 
+    opacity: 0;
+    animation: sliderAnimacion 20s infinite ease-in-out;
+}
+
+/* Ocultamos las flechas manuales porque el slider ahora es automático */
+.prev, .next {
+    display: none;
+}
+
+/* Tiempos de retraso para que las 5 imágenes roten solas */
+.slide:nth-child(1) { animation-delay: 0s; }
+.slide:nth-child(2) { animation-delay: 4s; }
+.slide:nth-child(3) { animation-delay: 8s; }
+.slide:nth-child(4) { animation-delay: 12s; }
+.slide:nth-child(5) { animation-delay: 16s; }
+
+@keyframes sliderAnimacion {
+    0% { opacity: 0; }
+    5% { opacity: 1; }     
+    20% { opacity: 1; }    
+    25% { opacity: 0; }    
+    100% { opacity: 0; }
+}
+
+/* ========================================================
+   4. SECCIÓN CATÁLOGO DE PRODUCTOS (GRILLA)
+   ======================================================== */
+.productos-seccion {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.productos-seccion h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.producto-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+}
+
+.img-contenedor {
+    position: relative;
+    background: #f9f9f9;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 250px;
+}
+
+.img-contenedor img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.producto-card:hover .img-contenedor img {
+    transform: scale(1.05);
+}
+
+.favorito-btn {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+.favorito-btn:hover {
+    background: #f0f0f0;
+    color: red;
+}
+
+.producto-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.categoria {
+    font-size: 12px;
+    color: #666;
+}
+
+.producto-info h3 {
+    font-size: 15px;
+    font-weight: normal;
+    color: #111;
+    line-height: 1.3;
+    height: 40px; 
+    overflow: hidden;
+}
+
+.precio {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+    margin-top: 5px;
+}
+
+.cuotas {
+    font-size: 12px;
+    color: #00b2a9;
+    font-weight: 500;
+}
+
+/* ========================================================
+   5. VISTA DE DETALLE DE PRODUCTO
+   ======================================================== */
+#vista-detalle {
+    display: none; /* Oculto al inicio; JS se encarga de mostrarlo arriba */
+    margin-top: 40px;
+}
+
+.volver-btn {
+    margin-bottom: 25px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid #000;
+    background: #ffffff;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.volver-btn:hover {
+    background: #000000;
+    color: #ffffff;
+}
+
+.detalle-producto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #ffffff;
+}
+
+/* Columna Izquierda Visual */
+.detalle-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.imagen-principal-container {
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fdfdfd;
+}
+
+.imagen-principal-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.miniaturas {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.puntos-navegacion {
+    display: flex;
+    gap: 8px;
+}
+
+.punto {
+    width: 8px;
+    height: 8px;
+    background: #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.punto.activo {
+    background: #002244;
+}
+
+/* Columna Derecha Información */
+.detalle-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.encabezado-detalle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.subtop {
+    font-size: 13px;
+    color: #777;
+}
+
+.corazon-favorito {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.1s ease;
+    color: #333;
+}
+
+.corazon-favorito.activo {
+    color: #e60000;
+}
+
+.corazon-favorito:active {
+    transform: scale(1.2);
+}
+
+.detalle-info h1 {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 10px 0 5px 0;
+    color: #000;
+}
+
+.sku {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.precios-container {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.precio-viejo {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 18px;
+}
+
+.precio-actual {
+    color: #ff0000;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.cuotas-info {
+    font-size: 14px;
+    color: #4a4a4a;
+    margin-bottom: 25px;
+}
+
+/* Selectores de Color y Talle */
+.mini-colores {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    margin-bottom: 25px;
+}
+
+.color-opcion {
+    width: 50px;
+    height: 40px;
+    border: 1px solid #ccc;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.color-opcion.activa {
+    border: 2px solid #000000;
+}
+
+.talles-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.talle-btn {
+    background: #f5f5f5;
+    border: 1px solid #e2e2e2;
+    padding: 12px 0;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.talle-btn:hover {
+    background: #e9e9e9;
+    border-color: #000;
+}
+
+.talle-btn.seleccionado {
+    background: #000000;
+    color: #ffffff;
+    border-color: #000000;
+    font-weight: bold;
+}
+
+/* Controles de Compra */
+.compra-acciones {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.contador-cantidad {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.contador-cantidad button {
+    background: #ffffff;
+    border: none;
+    width: 35px;
+    height: 45px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.contador-cantidad button:hover {
+    background: #f0f0f0;
+}
+
+.contador-cantidad input {
+    width: 45px;
+    border: none;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    outline: none;
+}
+
+.agregar-carrito-btn {
+    flex-grow: 1;
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    height: 45px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+
+.agregar-carrito-btn:hover {
+    background: #222222;
+}
+
+/* ========================================================
+   6. PIE DE PÁGINA (FOOTER - NUEVO TONO CELESTE)
+   ======================================================== */
+.pie-pagina {
+    background-color: #79aee8; 
+    border-top: 1px solid #e0e0e0;
+    padding: 40px 20px 20px 20px;
+    margin-top: 5px;
+}
+
+.footer-contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.pie-pagina .footer-columna h3 {
+    font-size: 16px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.footer-columna ul {
+    list-style: none;
+}
+
+.footer-columna ul li {
+    margin-bottom: 10px;
+}
+
+.pie-pagina .footer-columna ul li a {
+    color: #ffffff; 
+    opacity: 0.9;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.pie-pagina .footer-columna ul li a:hover {
+    color: #000000; 
+    opacity: 1;
+}
+
+.pie-pagina .footer-columna p {
+    font-size: 14px;
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+.pie-pagina .redes-sociales {
+    margin-top: 10px;
+    display: flex;
+    gap: 15px;
+    font-size: 14px;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.pie-pagina .footer-derechos {
+    max-width: 1200px;
+    margin: 30px auto 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    font-size: 12px;
+    color: #ffffff;
+    opacity: 0.8;
+}
+
+/* ========================================================
+   7. MEDIA QUERIES (RESPONSIVE - CELULARES)
+   ======================================================== */
+@media (max-width: 768px) {
+    .top-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .navbar {
+        height: auto;
+        padding: 15px 10px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .logo {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 5px;
+    }
+
+    .logo img {
+        width: 100px;
+        height: 90px;
+    }
+
+    .navbar nav {
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+        padding: 5px 0;
+        overflow-x: auto;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .acciones {
+        width: 100%;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 10px;
+    }
+
+    .icono {
+        font-size: 28px;
+    }
+
+    .icono span {
+        top: -8px;
+        right: -8px;
+        width: 20px;
+        height: 20px;
+        font-size: 13px;
+    }
+
+    .detalle-producto {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .detalle-visual {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .imagen-principal-container {
+        width: 100%;
+        height: 350px;
+    }
+
+    .talles-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+    }
+
+    .talle-btn {
+        padding: 15px 0;
+    }
+
+    .compra-acciones {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .agregar-carrito-btn {
+        width: 100%;
+        height: 55px;
+        font-size: 16px;
+    }
+}

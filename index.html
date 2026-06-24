@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de zapatillas</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Fondo oscuro detrás del modal */
+        .modal-contacto {
+            display: none; /* Oculto por defecto */
+            position: fixed;
+            z-index: 9999; /* Por encima de todo */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* Fondo semitransparente */
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* El contenedor blanco (el cuadrado) */
+        .modal-contenido {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            color: #333;
+            font-family: sans-serif;
+        }
+
+        /* Botón de cerrar (X) */
+        .cerrar-modal {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.2s;
+        }
+        .cerrar-modal:hover {
+            color: #000;
+        }
+
+        /* Estructura interna del modal */
+        .modal-contenido h2 {
+            margin-top: 0;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            color: #111;
+        }
+        .info-item {
+            margin: 15px 0;
+            font-size: 15px;
+        }
+        .info-item strong {
+            color: #000;
+        }
+        .mapa-contenedor {
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>ENVÍOS GRATIS DESDE $99.999</span>
+        <span>6 CUOTAS SIN INTERÉS CON TODOS LOS BANCOS</span>
+        <span><a href="#">Ayuda</a></span>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="imagenes/logo.jpg" alt="Sneaken Shop">
+        </div>
+
+        <nav>
+            <a href="#">Hombre</a>
+            <a href="#">Mujer</a>
+            <a href="#">Niños</a>
+            <a href="#" class="sale">LIQUIDACIÓN</a>
+        </nav>
+
+        <div class="search-box">
+            <input type="text" placeholder="Buscar...">
+            <button>🔍</button>
+        </div>
+
+        <div class="icono" onclick="abrirLogin()">👤</div>
+        
+        <div class="icono" onclick="MostrarFavoritos()">
+            ♡ <span id="contadorFavorito"></span>
+        </div>
+        
+        <div class="icono" onclick="mostrarCarrito()">
+            🛒 <span id="contadorCarrito">0</span>
+        </div>
+    </header>
+
+    <section class="promo">
+        Hay Descuento ⚽🔥 <strong>15% OFF EN CALZADO</strong>
+    </section>
+
+    <div id="vista-inicio">
+        
+        <section class="slider">
+            <button class="prev">&#10094;</button>
+            <div class="slides">
+                <img src="imagenes/portada.png" class="slide active" alt="Portada 1">
+                <img src="imagenes/portada13.jpg" class="slide" alt="Portada 2">
+                <img src="imagenes/portadakid2.jpg" class="slide" alt="Portada 3">
+                <img src="imagenes/portada12.jpg" class="slide" alt="Portada 4">
+                <img src="imagenes/portada14.jpeg" class="slide" alt="Portada 5">
+            </div>
+            <button class="next">&#10095;</button>
+        </section>
+
+        <section class="productos-seccion">
+            <h2>Hombres</h2>
+            <div class="productos-grid">
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Montagne trekking', '$69.999', 'imagenes/hombre1.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/hombre1.webp" alt="Montagne Negra">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Hombre</span>
+                        <h3>Zapatillas Montagne trekking</h3>
+                        <p class="precio">$69.999</p>
+                        <p class="cuotas">6 x $11.500 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Puma Park Lifestyle', '$100.000', 'imagenes/hombre2.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/hombre2.webp" alt="Puma Park Lifestyle">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Hombre</span>
+                        <h3>Zapatillas Puma Park Lifestyle</h3>
+                        <p class="precio">$100.000</p>
+                        <p class="cuotas">6 x $16.666 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas DC Shoes', '$120.000', 'imagenes/hombre3.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/hombre3.webp" alt="DC">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Hombre</span>
+                        <h3>Zapatillas DC Shoes</h3>
+                        <p class="precio">$120.000</p>
+                        <p class="cuotas">6 x $20.000 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Stone Classic', '$75.000', 'imagenes/hombre4.jpg')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/hombre4.jpg" alt="Stone Classic">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Hombre</span>
+                        <h3>Zapatillas Stone Classic</h3>
+                        <p class="precio">$75.000</p>
+                        <p class="cuotas">6 x $12.500 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas John Foos', '$95.000', 'imagenes/hpmbre5.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/hpmbre5.webp" alt="John Foos">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Hombre</span>
+                        <h3>Zapatillas John Foos</h3>
+                        <p class="precio">$95.000</p>
+                        <p class="cuotas">6 x $15.833 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatos Britches', '$115.000', 'imagenes/gala1.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/gala1.webp" alt="Zapatos">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Hombre</span>
+                        <h3>Zapatos Britches</h3>
+                        <p class="precio">$115.000</p>
+                        <p class="cuotas">6 x $19.166 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatos Monstceler Gala', '$130.000', 'imagenes/gala2.jpg')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/gala2.jpg" alt="Zapatos brillantes">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Hombre</span>
+                        <h3>Zapatos Monstceler Gala</h3>
+                        <p class="precio">$130.000</p>
+                        <p class="cuotas">6 x $21.666 s/int.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="productos-seccion">
+            <h2>Mujeres</h2>
+            <div class="productos-grid">
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Nike Airbag', '$150.000', 'imagenes/mujer1.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/mujer1.webp" alt="Airbag Nike">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Mujer</span>
+                        <h3>Zapatillas Nike Airbag</h3>
+                        <p class="precio">$150.000</p>
+                        <p class="cuotas">6 x $25.000 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Adidas Print', '$100.000', 'imagenes/mujer2.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/mujer2.webp" alt="Adidas Print">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Mujer</span>
+                        <h3>Zapatillas Adidas Print</h3>
+                        <p class="precio">$100.000</p>
+                        <p class="cuotas">6 x $16.666 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Aretha Negra', '$79.000', 'imagenes/mujer3.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/mujer3.webp" alt="Aretha">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Mujer</span>
+                        <h3>Zapatillas Aretha Negra</h3>
+                        <p class="precio">$79.000</p>
+                        <p class="cuotas">6 x $13.166 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Nike Revolution 8', '$129.999', 'imagenes/mujer4.jpg')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/mujer4.jpg" alt="Nike Revolution 8">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Mujer</span>
+                        <h3>Zapatillas Nike Revolution 8</h3>
+                        <p class="precio">$129.999</p>
+                        <p class="cuotas">6 x $21.666 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Reebok F-S Purple', '$95.000', 'imagenes/mujer5.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/mujer5.webp" alt="Reebok">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Mujer</span>
+                        <h3>Zapatillas Reebok F-S Purple</h3>
+                        <p class="precio">$95.000</p>
+                        <p class="cuotas">6 x $15.833 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatos Stiletto', '$105.000', 'imagenes/gala3.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/gala3.webp" alt="Zapatos">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Mujer</span>
+                        <h3>Zapatos Stiletto</h3>
+                        <p class="precio">$105.000</p>
+                        <p class="cuotas">6 x $17.500 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatos Vizano Taco', '$135.000', 'imagenes/gala4.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/gala4.webp" alt="Zapatos">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Mujer</span>
+                        <h3>Zapatos Vizano Taco</h3>
+                        <p class="precio">$135.000</p>
+                        <p class="cuotas">6 x $22.500 s/int.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="productos-seccion">
+            <h2>Kids</h2>
+            <div class="productos-grid">
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Topper Spider', '$50.999', 'imagenes/niño1.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/niño1.webp" alt="Topper Spider">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Niño</span>
+                        <h3>Zapatillas Topper Spider</h3>
+                        <p class="precio">$50.999</p>
+                        <p class="cuotas">6 x $8.499 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Fashion Galaxy', '$59.000', 'imagenes/niño2.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/niño2.webp" alt="Fashion">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Niño</span>
+                        <h3>Zapatillas Fashion Galaxy</h3>
+                        <p class="precio">$59.000</p>
+                        <p class="cuotas">6 x $9.833 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Addnice Classic', '$47.000', 'imagenes/niño3.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/niño3.webp" alt="Addnice">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Niño</span>
+                        <h3>Zapatillas Addnice Classic</h3>
+                        <p class="precio">$47.000</p>
+                        <p class="cuotas">6 x $7.833 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Escarpines Creaciones Emanuel', '$39.000', 'imagenes/niño7.jpeg')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/niño7.jpeg" alt="Escarpin">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Niño R/N</span>
+                        <h3>Escarpines Creaciones Emanuel</h3>
+                        <p class="precio">$39.000</p>
+                        <p class="cuotas">6 x $6.500 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Carpinchi', '$52.000', 'imagenes/niña4.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/niña4.webp" alt="Carpinchi">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Niña</span>
+                        <h3>Zapatillas Carpinchi</h3>
+                        <p class="precio">$52.000</p>
+                        <p class="cuotas">6 x $8.666 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Topper Lovers', '$44.000', 'imagenes/niña5.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/niña5.webp" alt="Zapatillas">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Niña</span>
+                        <h3>Zapatillas Topper Lovers</h3>
+                        <p class="precio">$44.000</p>
+                        <p class="cuotas">6 x $7.333 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Zapatillas Pattin Girl', '$62.000', 'imagenes/niña6.webp')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/niña6.webp" alt="Zapatillas patin">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Niña</span>
+                        <h3>Zapatillas Pattin Girl</h3>
+                        <p class="precio">$62.000</p>
+                        <p class="cuotas">6 x $10.333 s/int.</p>
+                    </div>
+                </div>
+
+                <div class="producto-card" onclick="verDetalleProducto('Escarpines Creaciones Emanuel', '$40.000', 'imagenes/naña8.jpeg')">
+                    <div class="img-contenedor">
+                        <img src="imagenes/naña8.jpeg" alt="Escarpin">
+                        <button class="favorito-btn">♡</button>
+                    </div>
+                    <div class="producto-info">
+                        <span class="categoria">Niña R/N</span>
+                        <h3>Escarpines Creaciones Emanuel</h3>
+                        <p class="precio">$40.000</p>
+                        <p class="cuotas">6 x $6.666 s/int.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <main class="contenedor-principal" id="vista-detalle">
+        <button onclick="volverAlCatalogo()" class="volver-btn">← Volver al catálogo</button>
+
+        <section class="detalle-producto">
+            <div class="detalle-visual">
+                <div class="imagen-principal-container">
+                    <img src="" alt="Zapatilla Seleccionada" id="fotoPrincipal">
+                </div>
+                <div class="miniaturas">
+                    <span class="flecha-mini">&#10094;</span>
+                    <div class="puntos-navegacion">
+                        <span class="punto activo"></span>
+                        <span class="punto"></span>
+                        <span class="punto"></span>
+                    </div>
+                    <span class="flecha-mini">&#10095;</span>
+                </div>
+            </div>
+
+            <div class="detalle-info">
+                <div class="encabezado-detalle">
+                    <span class="subtop">Unisex / Inspiracion-Deportiva</span>
+                    <button class="corazon-favorito" id="btnFavorito">♡</button>
+                </div>
+                
+                <h1 id="detalle-titulo">Nombre de la Zapatilla</h1>
+                <p class="sku">SKU: 052590-390</p>
+
+                <div class="precios-container">
+                    <span class="precio-viejo">$ 110.000</span>
+                    <span id="detalle-precio" class="precio-actual">$ 0</span>
+                </div>
+                
+                <p class="cuotas-info">Hasta 3 cuotas sin interés</p>
+
+                <div class="selector-colores">
+                    <p>Color: <strong>Predeterminado</strong></p>
+                    <div class="mini-colores">
+                        <img src="imagenes/logo.jpg" class="color-opcion activa" alt="Color por defecto">
+                    </div>
+                </div>
+
+                <div class="seccion-talles">
+                    <p>Seleccioná tu talle:</p>
+                    <div class="talles-grid">
+                        <button class="talle-btn">35</button>
+                        <button class="talle-btn">36</button>
+                        <button class="talle-btn">37</button>
+                        <button class="talle-btn">38</button>
+                        <button class="talle-btn">39</button>
+                        <button class="talle-btn">40</button>
+                        <button class="talle-btn">41</button>
+                        <button class="talle-btn">42</button>
+                        <button class="talle-btn">43</button>
+                        <button class="talle-btn">44</button>
+                        <button class="talle-btn">45</button>
+                    </div>
+                </div>
+
+                <div class="compra-acciones">
+                    <div class="contador-cantidad">
+                        <button id="btnRestar">-</button>
+                        <input type="number" id="cantidadInput" value="1" min="1" readonly>
+                        <button id="btnSumar">+</button>
+                    </div>
+                    
+                    <button class="agregar-carrito-btn">
+                        🛒 Agregar al carrito
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="panelCarrito" class="panel">
+        <h2>Mi carrito</h2>
+        <ul id="listaCarrito"></ul>
+        <h3>Total: $<span id="total">0</span></h3>
+    </div>
+
+    <footer class="pie-pagina">
+        <div class="footer-contenedor">
+            <div class="footer-columna">
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="#">Hombre</a></li>
+                    <li><a href="#">Mujer</a></li>
+                    <li><a href="#">Niños</a></li>
+                    <li><a href="#">Liquidación</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-columna">
+                <h3>Ayuda</h3>
+                <ul>
+                    <li><a href="#">Envíos y Entregas</a></li>
+                    <li><a href="#">Cambios y Devoluciones</a></li>
+                    <li><a href="#">Botón de Arrepentimiento</a></li>
+                    <li><a href="#" id="enlace-contacto" onclick="event.preventDefault(); abrirModalContacto();">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-columna">
+                <h3>Sneaken Shop</h3>
+                <p>Tu tienda de zapatillas favorita.</p>
+                <div class="redes-sociales">
+                    <span>📸 Instagram</span>
+                    <span>📘 Facebook</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-derechos">
+            <p>&copy; 2026 Sneaken Shop. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div id="miModalContacto" class="modal-contacto">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModalContacto()">&times;</span>
+            <h2>Contacto & Sucursal</h2>
+            
+            <div class="info-item">
+                <strong>📞 Teléfono:</strong> +54 9 261 123-4567
+            </div>
+            
+            <div class="info-item">
+                <strong>🕒 Horarios de Atención:</strong><br>
+                Lunes a Sábados: 09:00 a 13:00 hs y 17:00 a 21:00 hs.
+            </div>
+
+            <div class="info-item">
+                <strong>📍 Ubicación:</strong> Av. San Martín 1174, Capital, Mendoza.
+            </div>
+
+            <div class="mapa-contenedor">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1675.155869695597!2d-68.8406330615651!3d-32.8899251411099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x967e096032dbd517%3A0x652b2982049e21ba!2sServicio%20Tecnico%20Multimarca!5e0!3m2!1sen!2sar!4v1782261396350!5m2!1sen!2sar" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe> 
+                    
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        function abrirModalContacto() {
+            document.getElementById("miModalContacto").style.display = "flex";
+        }
+
+        function cerrarModalContacto() {
+            document.getElementById("miModalContacto").style.display = "none";
+        }
+
+        // Cierra el modal de forma automática si el usuario hace clic afuera del recuadro blanco
+        window.onclick = function(event) {
+            var modal = document.getElementById("miModalContacto");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
